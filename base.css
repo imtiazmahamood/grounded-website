@@ -60,7 +60,7 @@
   }
   .hero-bg {
     position: absolute; inset: 0;
-    background-image: url('/images/exterior.webp');
+    background-image: url('/images/hero-container.webp');
     background-size: cover;
     background-position: center 40%;
     transform: scale(1.03);
