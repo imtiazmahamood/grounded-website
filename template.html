@@ -119,12 +119,45 @@
   </div>
 </section>
 
+<section class="counter" id="counter">
+  <div class="counter-inner">
+    <div class="section-label">From the Counter</div>
+    <h2 class="section-title">Made fresh, served slow.</h2>
+    <div class="counter-grid">
+      <img src="/images/counter-burger.webp" alt="Beef burger with chips, side salad and a mango slush on a picnic table" width="800" height="1000" loading="lazy">
+      <img src="/images/counter-matcha.webp" alt="Iced strawberry matcha latte in a Grounded cup" width="800" height="1000" loading="lazy">
+      <img src="/images/counter-cake.webp" alt="Cappuccino with latte art and a slice of chocolate cake" width="800" height="1000" loading="lazy">
+      <img src="/images/counter-cheers.webp" alt="Cheers with a milkshake and an iced strawberry matcha in the garden" width="800" height="1000" loading="lazy">
+    </div>
+  </div>
+</section>
+
 <section class="menu-section" id="menu">
   <div class="menu-inner">
     <div class="section-label">What We Serve</div>
     <h2 class="section-title">The Menu.</h2>
     <!--MENU-->
     <p class="menu-note">All prices in USD &nbsp;·&nbsp; Hot drinks: S 250ml | R 350ml &nbsp;·&nbsp; Iced drinks &amp; milkshakes: R 350ml | L 500ml</p>
+  </div>
+</section>
+
+<section class="loyalty" id="loyalty">
+  <div class="loyalty-inner">
+    <img src="/images/loyalty-card.webp" alt="Grounded loyalty card: buy 7 coffees, get the 8th free" width="900" height="525" loading="lazy">
+    <div>
+      <div class="section-label">Loyalty Card</div>
+      <h2 class="section-title">Your 8th coffee is on us.</h2>
+      <p class="lead">Buy 7 coffees, get 1 free. <strong>Pick up your loyalty card in-store</strong> on your next visit and we'll stamp it every time you order a coffee.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="review">
+    <div class="section-label">What People Say</div>
+    <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+    <blockquote>“I've been grabbing my daily coffee at Grounded for the past few months, and I can confidently say it's the best spot in town. The coffee is consistently amazing, the atmosphere is so welcoming, and it's become an essential part of my morning routine.”</blockquote>
+    <cite>Chido Zambezi</cite>
   </div>
 </section>
 
@@ -248,13 +281,16 @@
     '.gallery-item',
     '.menu-section .section-label, .menu-section h2.section-title, h3.menu-block, .menu-group h3',
     '.visit .section-label, .visit h2.section-title',
+    '.counter .section-label, .counter h2.section-title, .counter-grid img',
+    '.loyalty-inner > img, .loyalty .section-label, .loyalty h2.section-title, .loyalty p.lead',
+    '.review > *',
     '.visit-item, .social-strip, .visit-map'
   ];
   var els = [];
   groups.forEach(function (sel) {
     [].slice.call(document.querySelectorAll(sel)).forEach(function (el, i) {
       el.classList.add('reveal');
-      if (/gallery-item|about-imgs|visit-item/.test(sel)) el.style.transitionDelay = Math.min(i * 90, 360) + 'ms';
+      if (/gallery-item|about-imgs|visit-item|counter-grid/.test(sel)) el.style.transitionDelay = Math.min(i * 90, 360) + 'ms';
       els.push(el);
     });
   });
