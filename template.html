@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grounded — Not Just Coffee, Culture | Harare, Zimbabwe</title>
 <meta name="description" content="Grounded is Harare's container café in Milton Park. Specialty coffee, food, and good vibes. Halaal certified. 22 Van Praagh, Cnr Prince Edward.">
+<script>document.documentElement.className+=' js';</script>
 <link rel="canonical" href="https://grounded.co.zw/">
 <meta name="theme-color" content="#1A3A2A">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
@@ -224,6 +225,35 @@
   document.addEventListener('mouseleave', function () {
     btns.forEach(function (b) { b.style.removeProperty('--mx'); b.style.removeProperty('--my'); });
   });
+})();
+</script>
+<script>
+// Scroll reveal: gentle fade-up once, as sections enter view
+(function () {
+  var groups = [
+    '.about .section-label, .about h2.section-title, .about-body',
+    '.about-imgs img',
+    '.gallery .section-label, .gallery h2.section-title',
+    '.gallery-item',
+    '.menu-section .section-label, .menu-section h2.section-title, h3.menu-block, .menu-group h3',
+    '.visit .section-label, .visit h2.section-title',
+    '.visit-item, .social-strip, .visit-map'
+  ];
+  var els = [];
+  groups.forEach(function (sel) {
+    [].slice.call(document.querySelectorAll(sel)).forEach(function (el, i) {
+      el.classList.add('reveal');
+      if (/gallery-item|about-imgs|visit-item/.test(sel)) el.style.transitionDelay = Math.min(i * 90, 360) + 'ms';
+      els.push(el);
+    });
+  });
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  els.forEach(function (e) { io.observe(e); });
 })();
 </script>
 </body>
