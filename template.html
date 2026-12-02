@@ -193,5 +193,38 @@
   } catch (e) {}
 })();
 </script>
+<script>
+// Magnetic buttons: buttons gently pull toward the cursor (mouse/trackpad only)
+(function () {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var btns = [].slice.call(document.querySelectorAll('.btn'));
+  var RANGE = 70, PULL = 0.35, MAX = 14, ticking = false, lx = 0, ly = 0;
+  function update() {
+    ticking = false;
+    btns.forEach(function (b) {
+      var r = b.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var dx = lx - cx, dy = ly - cy;
+      var nearX = Math.max(Math.abs(dx) - r.width / 2, 0), nearY = Math.max(Math.abs(dy) - r.height / 2, 0);
+      if (Math.sqrt(nearX * nearX + nearY * nearY) < RANGE) {
+        var x = Math.max(-MAX, Math.min(MAX, dx * PULL)), y = Math.max(-MAX, Math.min(MAX, dy * PULL));
+        b.style.setProperty('--mx', x.toFixed(1) + 'px');
+        b.style.setProperty('--my', y.toFixed(1) + 'px');
+      } else {
+        b.style.removeProperty('--mx');
+        b.style.removeProperty('--my');
+      }
+    });
+  }
+  window.addEventListener('mousemove', function (e) {
+    lx = e.clientX; ly = e.clientY;
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  document.addEventListener('mouseleave', function () {
+    btns.forEach(function (b) { b.style.removeProperty('--mx'); b.style.removeProperty('--my'); });
+  });
+})();
+</script>
 </body>
 </html>

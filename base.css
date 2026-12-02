@@ -116,12 +116,14 @@
     letter-spacing: 0.1em; text-transform: uppercase;
     text-decoration: none;
     border-radius: 2px;
-    transition: all 0.25s;
+    transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s cubic-bezier(.22,.9,.3,1);
+    transform: translate(var(--mx, 0px), var(--my, 0px));
+    will-change: transform;
   }
   .btn-gold {
     background: var(--gold); color: var(--green);
   }
-  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-gold:hover { background: var(--gold-light); transform: translate(var(--mx, 0px), calc(var(--my, 0px) - 2px)); }
   .btn-outline {
     border: 1.5px solid rgba(255,255,255,0.5);
     color: #fff;
@@ -350,3 +352,4 @@
   .menu-block + .menu-grid { margin-top:1rem; }
   .menu-group h3.spacer { border-bottom-color:transparent; visibility:hidden; }
   @media (max-width: 768px) { .menu-group h3.spacer { display:none; } }
+  @media (prefers-reduced-motion: reduce) { .btn { transform:none !important; } }
