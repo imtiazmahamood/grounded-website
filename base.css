@@ -392,3 +392,6 @@
     .counter-grid { grid-template-columns:1fr 1fr; }
     .loyalty-inner { grid-template-columns:1fr; gap:2rem; }
   }
+
+  .social-strip { flex-wrap: wrap; gap: 1.5rem; }
+  footer { padding-bottom: 5rem; }
