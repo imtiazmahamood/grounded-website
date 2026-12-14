@@ -395,3 +395,6 @@
 
   .social-strip { flex-wrap: wrap; gap: 1.5rem; }
   footer { padding-bottom: 5rem; }
+
+  .delivery-logo { display:inline-block; margin-top:0.7rem; background:#fff; padding:0.35rem 0.8rem; border-radius:6px; }
+  .delivery-logo img { height:34px; width:auto; display:block; }
