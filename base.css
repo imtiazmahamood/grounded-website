@@ -398,3 +398,8 @@
 
   .delivery-logo { display:inline-block; margin-top:0.7rem; background:#fff; padding:0.35rem 0.8rem; border-radius:6px; }
   .delivery-logo img { height:34px; width:auto; display:block; }
+
+  .store-links { display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:0.8rem; }
+  .store-links a { color:#fff; text-decoration:none; font-size:0.78rem; font-weight:600; letter-spacing:0.06em;
+    padding:0.5rem 0.9rem; border:1.5px solid rgba(255,255,255,0.5); border-radius:2px; transition:border-color 0.2s, color 0.2s; }
+  .store-links a:hover { border-color:var(--gold); color:var(--gold-light); }
